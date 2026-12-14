@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import Image from "next/image"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +25,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <nav className="flex  bg-green-900 gap-4 p-8 justify-between ">
+          <Image
+          src="/flouristGumpName.png"
+          alt="flouristGump"
+          width={2172}
+          height={724}
+          className="h-15 w-45 rounded-sm"
+          />
+            <p className="flex gap-4 my-auto font-semibold text-xl text-gray-200">(123)456-7890</p>
+          <div className="flex gap-4 my-auto font-medium text-gray-200">
+          <Link href="/">Home</Link>
+          <Link href="/pages/bouquets">Bouquet</Link>
+          <Link href="/pages/about">About</Link>
+          </div>
+        </nav>
+        {children}</body>
     </html>
   );
 }
